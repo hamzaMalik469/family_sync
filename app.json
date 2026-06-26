@@ -1,24 +1,67 @@
 {
   "expo": {
-    "name": "familysync",
+    "name": "FamilySync",
     "slug": "familysync",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "scheme": "familysync",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": false,
+      "bundleIdentifier": "com.yourname.familysync",
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "FamilySync needs photo access to set your profile picture.",
+        "NSCameraUsageDescription": "FamilySync needs camera access to take your profile photo.",
+        "NSPhotoLibraryAddUsageDescription": "FamilySync needs permission to save photos."
+      }
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
-      }
+        "backgroundColor": "#4A90E2"
+      },
+      "package": "com.yourname.familysync",
+      "permissions": [
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE",
+        "RECEIVE_BOOT_COMPLETED",
+        "VIBRATE"
+      ]
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "bundler": "metro",
+      "output":  "static"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      [
+        "expo-notifications",
+        {
+          "icon":  "./assets/images/notification-icon.png",
+          "color": "#4A90E2",
+          "sounds": []
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "FamilySync needs access to your photos to set a profile picture.",
+          "cameraPermission": "FamilySync needs camera access for profile photos."
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#4A90E2",
+          "image":           "./assets/images/splash-icon.png",
+          "imageWidth":      200
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
     }
   }
 }
